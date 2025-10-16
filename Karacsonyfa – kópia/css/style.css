@@ -1,0 +1,1768 @@
+/* ===== RESET ÉS ALAPOK ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Karácsonyi színek */
+    --christmas-red: #c41e3a;
+    --christmas-green: #0d5d3e;
+    --christmas-gold: #ffd700;
+    --christmas-white: #ffffff;
+    --christmas-cream: #f8f5f1;
+    --christmas-dark-green: #0a4a2e;
+    --christmas-light-red: #e85d75;
+    
+    /* Szürke tónusok */
+    --dark-gray: #2c2c2c;
+    --medium-gray: #6c6c6c;
+    --light-gray: #f5f5f5;
+    
+    /* Betűtípusok */
+    --font-primary: 'Poppins', sans-serif;
+    --font-decorative: 'Dancing Script', cursive;
+    
+    /* Árnyékok */
+    --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0 4px 20px rgba(0, 0, 0, 0.15);
+    --shadow-heavy: 0 8px 30px rgba(0, 0, 0, 0.25);
+    
+    /* Viewport height fix mobil eszközökhöz */
+    --vh: 1vh;
+    
+    /* Átmenetek */
+    --transition-fast: 0.3s ease;
+    --transition-medium: 0.5s ease;
+    --transition-slow: 0.8s ease;
+    
+    /* Átmenetek */
+    --transition-fast: 0.3s ease;
+    --transition-medium: 0.5s ease;
+    --transition-slow: 0.8s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    color: var(--dark-gray);
+    background-color: var(--christmas-cream);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== LOADING SCREEN ===== */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--christmas-green), var(--christmas-dark-green));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.snowflake-loader {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.snowflake {
+    font-size: 2rem;
+    color: var(--christmas-white);
+    animation: bounce 1.4s infinite;
+}
+
+.snowflake:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.snowflake:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.loading-text {
+    color: var(--christmas-white);
+    font-size: 1.1rem;
+    font-weight: 300;
+}
+
+/* ===== HÓESÉS EFFEKT ===== */
+#snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.snowflake-fall {
+    position: absolute;
+    color: var(--christmas-white);
+    font-size: 1rem;
+    animation: snowfall linear infinite;
+    opacity: 0.7;
+}
+
+/* ===== NAVIGÁCIÓ ===== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(13, 93, 62, 0.1);
+    z-index: 1000;
+    transition: var(--transition-fast);
+}
+
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: var(--shadow-medium);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--christmas-green);
+    text-decoration: none;
+}
+
+.logo-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.logo-text {
+    font-family: var(--font-decorative);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin-right: 2rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--dark-gray);
+    font-weight: 500;
+    transition: var(--transition-fast);
+    position: relative;
+}
+
+.nav-link:hover {
+    color: var(--christmas-red);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--christmas-red);
+    transition: var(--transition-fast);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* ===== NAVIGÁCIÓS VEZÉRLŐK ===== */
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.language-switcher {
+    display: flex;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 25px;
+    padding: 4px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.lang-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    color: var(--dark-gray);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    font-weight: 500;
+    min-width: 50px;
+}
+
+.lang-btn:hover {
+    background: rgba(220, 20, 60, 0.1);
+    color: var(--christmas-red);
+    transform: translateY(-1px);
+}
+
+.lang-btn.active {
+    background: var(--christmas-red);
+    color: white;
+    box-shadow: 0 2px 8px rgba(220, 20, 60, 0.3);
+}
+
+.lang-btn .flag {
+    font-size: 1.1rem;
+}
+
+.lang-btn .lang-text {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background: var(--christmas-green);
+    margin: 3px 0;
+    transition: var(--transition-fast);
+}
+
+/* ===== HERO SZEKCIÓ ===== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 20px 80px;
+    background: linear-gradient(135deg, var(--christmas-cream) 0%, #e8f5e8 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('../images/hero-pattern.png') repeat;
+    opacity: 0.1;
+    z-index: 1;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-text {
+    animation: slideInLeft 1s ease;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--christmas-green);
+}
+
+.title-line {
+    display: block;
+    animation: fadeInUp 1s ease;
+}
+
+.title-line:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.title-line:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.highlight {
+    color: var(--christmas-red);
+    font-family: var(--font-decorative);
+    font-size: 4rem;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--medium-gray);
+    margin-bottom: 2.5rem;
+    max-width: 500px;
+    animation: fadeInUp 1s ease 0.6s both;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeInUp 1s ease 0.8s both;
+}
+
+.countdown-container {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow-medium);
+    margin-top: 2rem;
+    animation: slideInUp 1s ease 1s both;
+}
+
+.countdown-title {
+    text-align: center;
+    color: var(--christmas-green);
+    margin-bottom: 1.5rem;
+    font-family: var(--font-decorative);
+    font-size: 1.5rem;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    text-align: center;
+}
+
+.countdown-item {
+    background: var(--christmas-red);
+    color: var(--christmas-white);
+    border-radius: 10px;
+    padding: 1rem 0.5rem;
+    box-shadow: var(--shadow-light);
+}
+
+.countdown-item span {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.countdown-item label {
+    font-size: 0.8rem;
+    opacity: 0.9;
+    margin-top: 0.5rem;
+}
+
+/* ===== TÉRKÉP SZERKESZTÉS (JELENLEG NEM HASZNÁLT) =====
+.map-controls {
+    text-align: center;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.map-pin.draggable {
+    cursor: move;
+    transition: none;
+}
+
+.map-pin.draggable.dragging {
+    z-index: 1000;
+    transform: scale(1.2);
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+}
+
+.map-pin.draggable:hover {
+    transform: scale(1.1);
+}
+
+.interactive-map.edit-mode {
+    border: 3px dashed var(--christmas-red);
+    background: rgba(218, 165, 32, 0.1);
+}
+
+.interactive-map.edit-mode::before {
+    content: "🖱️ Húzd a jelölőket a megfelelő helyekre!";
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--christmas-red);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    z-index: 10;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+#position-info {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 5px;
+    padding: 10px;
+    font-family: monospace;
+}
+===== VÉGE TÉRKÉP SZERKESZTÉS ===== */
+
+.hero-image {
+    position: relative;
+    animation: slideInRight 1s ease;
+}
+
+.hero-img {
+    width: 80%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: var(--shadow-heavy);
+    margin: 0 auto;
+    display: block;
+}
+
+.hero-ornaments {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.ornament {
+    position: absolute;
+    font-size: 2rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.ornament-1 {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.ornament-2 {
+    top: 20%;
+    right: 15%;
+    animation-delay: 0.5s;
+}
+
+.ornament-3 {
+    bottom: 30%;
+    left: 15%;
+    animation-delay: 1s;
+}
+
+.ornament-4 {
+    bottom: 20%;
+    right: 10%;
+    animation-delay: 1.5s;
+}
+
+/* ===== GOMBOK ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: var(--transition-medium);
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-primary {
+    background: var(--christmas-red);
+    color: var(--christmas-white);
+    box-shadow: var(--shadow-medium);
+}
+
+.btn-primary:hover {
+    background: #a91b33;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-heavy);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--christmas-green);
+    border: 2px solid var(--christmas-green);
+}
+
+.btn-secondary:hover {
+    background: var(--christmas-green);
+    color: var(--christmas-white);
+    transform: translateY(-2px);
+}
+
+.btn-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* ===== SZEKCIÓK KÖZÖS STÍLUSAI ===== */
+section {
+    padding: 80px 0;
+    position: relative;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--christmas-green);
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: var(--christmas-red);
+    border-radius: 2px;
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    color: var(--medium-gray);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ===== KATALÓGUS SZEKCIÓ ===== */
+.catalog {
+    background: var(--christmas-white);
+}
+
+.catalog-filters {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 0.8rem 1.5rem;
+    border: 2px solid var(--christmas-green);
+    background: transparent;
+    color: var(--christmas-green);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    font-weight: 500;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--christmas-green);
+    color: var(--christmas-white);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.product-card {
+    background: var(--christmas-white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+    transition: var(--transition-fast);
+    border: 1px solid rgba(13, 93, 62, 0.1);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-heavy);
+}
+
+.product-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: var(--transition-medium);
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+.product-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(13, 93, 62, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: var(--transition-fast);
+}
+
+.product-card:hover .product-overlay {
+    opacity: 1;
+}
+
+.product-info {
+    padding: 1.5rem;
+}
+
+.product-name {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--christmas-green);
+    margin-bottom: 0.5rem;
+}
+
+.product-description {
+    color: var(--medium-gray);
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.product-sizes {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.size {
+    padding: 0.3rem 0.8rem;
+    background: var(--light-gray);
+    border-radius: 15px;
+    font-size: 0.8rem;
+    color: var(--medium-gray);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.size:hover {
+    background: var(--christmas-gold);
+    color: var(--dark-gray);
+}
+
+.product-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price-from {
+    font-size: 0.9rem;
+    color: var(--medium-gray);
+}
+
+.price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--christmas-red);
+}
+
+/* ===== VIDEÓ SZEKCIÓ ===== */
+.video-section {
+    background: linear-gradient(135deg, var(--christmas-cream) 0%, #e8f5e8 100%);
+}
+
+.video-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.video-wrapper {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-heavy);
+}
+
+.video-wrapper iframe,
+.video-wrapper video {
+    width: 100%;
+    height: 400px;
+    border: none;
+    border-radius: 15px;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.play-button {
+    width: 80px;
+    height: 80px;
+    background: var(--christmas-red);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--christmas-white);
+    font-size: 2rem;
+    transition: var(--transition-fast);
+    box-shadow: var(--shadow-medium);
+}
+
+.play-button:hover {
+    transform: scale(1.1);
+    background: #a91b33;
+}
+
+.video-thumbnail {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.video-info h3 {
+    font-size: 1.5rem;
+    color: var(--christmas-green);
+    margin-bottom: 1.5rem;
+}
+
+.video-points {
+    list-style: none;
+}
+
+.video-points li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.video-points i {
+    color: var(--christmas-green);
+    width: 16px;
+}
+
+/* ===== AKCIÓK SZEKCIÓ ===== */
+.promotions {
+    background: var(--christmas-white);
+}
+
+.promotions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.promotion-card {
+    background: var(--christmas-white);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow-light);
+    border: 2px solid transparent;
+    transition: var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+}
+
+.promotion-card.featured {
+    border-color: var(--christmas-red);
+    background: linear-gradient(135deg, var(--christmas-white) 0%, #fff5f5 100%);
+}
+
+.promotion-badge {
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    background: var(--christmas-red);
+    color: var(--christmas-white);
+    padding: 0.5rem 1rem;
+    border-radius: 0 0 10px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.promotion-content h3 {
+    font-size: 1.5rem;
+    color: var(--christmas-green);
+    margin-bottom: 0.5rem;
+}
+
+.promotion-content p {
+    color: var(--medium-gray);
+    margin-bottom: 1rem;
+}
+
+.discount {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--christmas-red);
+    margin: 1rem 0;
+    text-align: center;
+}
+
+.promotion-desc {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem !important;
+}
+
+/* ===== ÉRDEKESSÉGEK SZEKCIÓ ===== */
+.facts {
+    background: linear-gradient(135deg, var(--christmas-green) 0%, var(--christmas-dark-green) 100%);
+    color: var(--christmas-white);
+}
+
+.facts .section-title {
+    color: var(--christmas-white);
+}
+
+.facts .section-title::after {
+    background: var(--christmas-gold);
+}
+
+.facts .section-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.fact-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    transition: var(--transition-fast);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.fact-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+}
+
+.fact-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.fact-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--christmas-gold);
+}
+
+.fact-card p {
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* ===== ELADÁSI PONTOK SZEKCIÓ ===== */
+.locations {
+    background: var(--christmas-white);
+}
+
+.locations-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.locations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.location-card {
+    display: flex;
+    gap: 1rem;
+    background: var(--christmas-cream);
+    border-radius: 15px;
+    padding: 1.5rem;
+    transition: var(--transition-fast);
+    border-left: 4px solid var(--christmas-red);
+}
+
+.location-card:hover {
+    background: #f0f0f0;
+    transform: translateX(5px);
+}
+
+.location-card.highlighted {
+    background: var(--christmas-gold);
+    color: white;
+    transform: translateX(10px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(218, 165, 32, 0.3);
+    border-left-color: white;
+}
+
+.location-card.highlighted .location-icon {
+    color: white;
+}
+
+.location-card.highlighted h3 {
+    color: white;
+}
+
+.location-card.highlighted p {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.location-icon {
+    color: var(--christmas-red);
+    font-size: 1.5rem;
+    margin-top: 0.2rem;
+}
+
+.location-info h3 {
+    color: var(--christmas-green);
+    margin-bottom: 0.8rem;
+    font-size: 1.2rem;
+}
+
+.location-info p {
+    margin-bottom: 0.3rem;
+    font-size: 0.9rem;
+    color: var(--medium-gray);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.location-info i {
+    width: 16px;
+    color: var(--christmas-red);
+}
+
+.map-container {
+    position: relative;
+}
+
+.interactive-map {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow-medium);
+}
+
+.map-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.map-pin {
+    position: absolute;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    z-index: 2;
+}
+
+.map-pin i {
+    font-size: 2rem;
+    color: var(--christmas-red);
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.map-pin:hover i {
+    transform: scale(1.2);
+    color: var(--christmas-gold);
+}
+
+.pin-label {
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--christmas-green);
+    color: var(--christmas-white);
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0;
+    transition: var(--transition-fast);
+    white-space: nowrap;
+}
+
+.map-pin:hover .pin-label {
+    opacity: 1;
+}
+
+/* ===== KAPCSOLAT SZEKCIÓ ===== */
+.contact {
+    background: linear-gradient(135deg, var(--christmas-cream) 0%, #e8f5e8 100%);
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.contact-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.contact-item i {
+    font-size: 1.5rem;
+    color: var(--christmas-red);
+    margin-top: 0.2rem;
+    width: 24px;
+}
+
+.contact-item h3 {
+    color: var(--christmas-green);
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.contact-item p {
+    color: var(--medium-gray);
+    margin-bottom: 0.2rem;
+}
+
+.social-links h3 {
+    color: var(--christmas-green);
+    margin-bottom: 1rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-icon {
+    width: 45px;
+    height: 45px;
+    background: var(--christmas-red);
+    color: var(--christmas-white);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    transition: var(--transition-fast);
+    font-size: 1.2rem;
+}
+
+.social-icon:hover {
+    background: var(--christmas-green);
+    transform: translateY(-3px);
+}
+
+.contact-form {
+    background: var(--christmas-white);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow-medium);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: var(--transition-fast);
+    font-family: var(--font-primary);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--christmas-green);
+    box-shadow: 0 0 0 3px rgba(13, 93, 62, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: var(--christmas-dark-green);
+    color: var(--christmas-white);
+    padding: 3rem 0 1rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-section h3,
+.footer-section h4 {
+    margin-bottom: 1rem;
+    color: var(--christmas-gold);
+}
+
+.footer-section p {
+    margin-bottom: 1rem;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-section ul li a {
+    color: var(--christmas-white);
+    text-decoration: none;
+    opacity: 0.8;
+    transition: var(--transition-fast);
+}
+
+.footer-section ul li a:hover {
+    opacity: 1;
+    color: var(--christmas-gold);
+}
+
+.footer-social {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 1rem;
+    text-align: center;
+    opacity: 0.8;
+}
+
+/* ===== VISSZA A TETEJÉRE GOMB ===== */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--christmas-red);
+    color: var(--christmas-white);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: var(--transition-fast);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1000;
+    box-shadow: var(--shadow-medium);
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background: var(--christmas-green);
+    transform: translateY(-3px);
+}
+
+/* ===== ANIMÁCIÓK ===== */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-30px);
+    }
+    60% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes snowfall {
+    from {
+        transform: translateY(-100vh);
+    }
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* ===== SCROLL ANIMÁCIÓK ===== */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide-in-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.8s ease;
+}
+
+.slide-in-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.slide-in-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.8s ease;
+}
+
+.slide-in-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ===== PRODUKTUM MODAL ===== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-fast);
+}
+
+.modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: var(--christmas-white);
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    transform: scale(0.8);
+    transition: var(--transition-fast);
+}
+
+.modal.active .modal-content {
+    transform: scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--medium-gray);
+    transition: var(--transition-fast);
+}
+
+.modal-close:hover {
+    color: var(--christmas-red);
+}
+
+/* ===== ENHANCED PRODUCT MODAL ===== */
+#productModal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+#productModal .modal-content {
+    background: white;
+    margin: 2% auto;
+    padding: 0;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modalSlideIn 0.3s ease;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    transform: none;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: #666;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10;
+    background: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border: none;
+}
+
+.close-modal:hover {
+    color: var(--christmas-red);
+    transform: scale(1.1);
+}
+
+.modal-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 30px;
+}
+
+.modal-image {
+    position: relative;
+}
+
+.modal-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.modal-details h2 {
+    color: var(--christmas-green);
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+.modal-details p {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.modal-specs,
+.modal-care,
+.modal-sizes {
+    margin-bottom: 25px;
+}
+
+.modal-specs h3,
+.modal-care h3,
+.modal-sizes h3 {
+    color: var(--christmas-green);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.modal-specs ul,
+.modal-care ul {
+    list-style: none;
+    padding: 0;
+}
+
+.modal-specs li,
+.modal-care li {
+    padding: 8px 0;
+    color: #555;
+    position: relative;
+    padding-left: 25px;
+    line-height: 1.5;
+}
+
+.modal-specs li:before,
+.modal-care li:before {
+    content: "🎄";
+    position: absolute;
+    left: 0;
+    font-size: 0.9rem;
+}
+
+.size-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.size-option {
+    padding: 15px 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f9f9f9;
+}
+
+.size-option:hover {
+    border-color: var(--christmas-green);
+    background: var(--christmas-green);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.size-option .size-name {
+    font-weight: bold;
+    color: var(--christmas-green);
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.size-option:hover .size-name {
+    color: white;
+}
+
+.size-option .size-price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--christmas-red);
+}
+
+.size-option:hover .size-price {
+    color: white;
+}
+
+.size-option.selected {
+    background: var(--christmas-red);
+    color: white;
+    border-color: var(--christmas-red);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 4px 15px rgba(220, 20, 60, 0.3);
+}
+
+.size-option.selected .size-name {
+    color: white;
+}
+
+.size-option.selected .size-price {
+    color: white;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* ===== TOUCH ESZKÖZ OPTIMALIZÁCIÓ ===== */
+.touch-device .product-card {
+    transition: transform 0.2s ease;
+}
+
+.touch-device .product-card.touch-active {
+    transform: scale(0.98);
+}
+
+.touch-device .btn:active,
+.touch-device .filter-btn:active {
+    transform: scale(0.95);
+}
+
+/* Viewport magasság fix mobilra */
+.hero {
+    min-height: 100vh;
+    min-height: calc(var(--vh, 1vh) * 100);
+}
+
+/* ===== MOBILOPTIMALIZÁCIÓ ===== */
+@media (max-width: 576px) {
+    .product-overlay {
+        background: rgba(13, 93, 62, 0.9);
+        opacity: 1;
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-overlay {
+        transform: translateY(0);
+    }
+
+    .product-card {
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .product-card:active {
+        transform: scale(0.98);
+    }
+}
+
+/* ===== TOUCH OPTIMALIZÁCIÓ ===== */
+@media (pointer: coarse) {
+    .btn,
+    .filter-btn,
+    .size,
+    .product-overlay .btn {
+        min-height: 44px;
+        min-width: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .filter-btn {
+        padding: 0.6rem 1rem;
+    }
+
+    .product-overlay .btn {
+        padding: 0.7rem 1.2rem;
+    }
+}
+
+.modal-actions .btn {
+    flex: 1;
+    padding: 15px 20px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    min-height: 50px;
+}
+
+/* ===== TOUCH ESZKÖZÖK OPTIMALIZÁCIÓJA ===== */
+
+/* Touch eszköz stílusok */
+.touch-device .product-card,
+.touch-device .btn,
+.touch-device .filter-btn {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.touch-device .product-card.touch-active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+}
+
+.touch-device .btn:active,
+.touch-device .filter-btn:active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+}
+
+/* iOS momentum scrolling */
+.touch-device {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Smooth scrolling optimization */
+@media (prefers-reduced-motion: no-preference) {
+    .touch-device {
+        scroll-behavior: smooth;
+    }
+}

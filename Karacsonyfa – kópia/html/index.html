@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 Karácsonyfák Birodalma - Prémium Karácsonyfák</title>
+    <meta name="description" content="Prémium minőségű karácsonyfák széles választéka. Nordmann, lucfenyő, ezüstfenyő - friss, szép karácsonyfák a legjobb áron!">
+    <meta name="keywords" content="karácsonyfa, nordmann, lucfenyő, ezüstfenyő, karácsonyi fa, prémium karácsonyfa">
+    
+    <!-- CSS linkek -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome ikonok -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="snowflake-loader">
+            <div class="snowflake">❄</div>
+            <div class="snowflake">❅</div>
+            <div class="snowflake">❆</div>
+        </div>
+        <p class="loading-text">Töltjük a karácsonyi varázslatot...</p>
+    </div>
+
+    <!-- Hóesés effekt -->
+    <div id="snow-container"></div>
+
+    <!-- Navigáció -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="../images/Takács.png" alt="Karácsonyfák Birodalma" class="logo-img">
+                <span class="logo-text">🎄 Karácsonyfák Birodalma</span>
+            </div>
+            
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link" data-lang-key="nav-home">Főoldal</a>
+                <a href="#catalog" class="nav-link" data-lang-key="nav-catalog">Katalógus</a>
+                <a href="#video" class="nav-link" data-lang-key="nav-video">Videó</a>
+                <a href="#promotions" class="nav-link" data-lang-key="nav-promotions">Akciók</a>
+                <a href="#facts" class="nav-link" data-lang-key="nav-facts">Érdekességek</a>
+                <a href="#locations" class="nav-link" data-lang-key="nav-locations">Eladási pontok</a>
+                <a href="#contact" class="nav-link" data-lang-key="nav-contact">Kapcsolat</a>
+            </div>
+            
+            <div class="nav-controls">
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="hu">
+                        <span class="flag">🇭🇺</span>
+                        <span class="lang-text">HU</span>
+                    </button>
+                    <button class="lang-btn" data-lang="sk">
+                        <span class="flag">🇸🇰</span>
+                        <span class="lang-text">SK</span>
+                    </button>
+                    <button class="lang-btn" data-lang="en">
+                        <span class="flag">🇬🇧</span>
+                        <span class="lang-text">EN</span>
+                    </button>
+                </div>
+                
+                <div class="nav-toggle" id="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero szekció -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-line" data-lang-key="hero-title-1">Varázslatos</span>
+                    <span class="title-line highlight" data-lang-key="hero-title-2">Karácsonyfák</span>
+                    <span class="title-line" data-lang-key="hero-title-3">Minden Otthonba</span>
+                </h1>
+                <p class="hero-subtitle" data-lang-key="hero-subtitle">
+                    Prémium minőségű karácsonyfák frissen vágva, 
+                    hogy az ünnepek még szebbek legyenek
+                </p>
+                <div class="hero-buttons">
+                    <a href="#catalog" class="btn btn-primary">
+                        <i class="fas fa-tree"></i>
+                        <span data-lang-key="hero-btn-catalog">Katalógus megtekintése</span>
+                    </a>
+                    <a href="#video" class="btn btn-secondary">
+                        <i class="fas fa-play"></i>
+                        <span data-lang-key="hero-btn-video">Videó megtekintése</span>
+                    </a>
+                        
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Visszaszámláló -->
+            <div class="countdown-container">
+                <h3 class="countdown-title">Karácsonyig hátra:</h3>
+                <div id="countdown" class="countdown">
+                    <div class="countdown-item">
+                        <span id="days">00</span>
+                        <label>nap</label>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="hours">00</span>
+                        <label>óra</label>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="minutes">00</span>
+                        <label>perc</label>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="seconds">00</span>
+                        <label>másodperc</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-image">
+            <img src="../images/vagott-karacsonyfa-vagy-foldlabdas.webp" alt="Gyönyörű karácsonyfa" class="hero-img">
+        </div>
+    </section>
+
+    <!-- Katalógus szekció -->
+    <section id="catalog" class="catalog">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-lang-key="catalog-title">Karácsonyfák Katalógusa</h2>
+                <p class="section-subtitle" data-lang-key="catalog-subtitle">Válasszon kedvére a prémium karácsonyfáink közül</p>
+            </div>
+
+            <!-- Szűrők -->
+            <div class="catalog-filters">
+                <button class="filter-btn active" data-filter="all" data-lang-key="filter-all">Összes</button>
+                <button class="filter-btn" data-filter="nordmann" data-lang-key="filter-nordmann">Nordmann fenyő</button>
+                <button class="filter-btn" data-filter="spruce" data-lang-key="filter-spruce">Lucfenyő</button>
+                <button class="filter-btn" data-filter="silver" data-lang-key="filter-silver">Ezüstfenyő</button>
+                <button class="filter-btn" data-filter="noble" data-lang-key="filter-noble">Nemes fenyő</button>
+                <button class="filter-btn" data-filter="fraser" data-lang-key="filter-fraser">Fraser fenyő</button>
+                <button class="filter-btn" data-filter="douglas" data-lang-key="filter-douglas">Douglas fenyő</button>
+            </div>
+
+            <!-- Termékek grid -->
+            <div class="products-grid" id="products-grid">
+                <!-- Nordmann fenyő -->
+                <div class="product-card" data-category="nordmann">
+                    <div class="product-image">
+                        <img src="../images/res_e64a670a48c2bd6463a4b4fa1b6cd211.webp" alt="Nordmann fenyő" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="btn btn-small product-details-btn" data-lang-key="details-btn">Részletek</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name" data-lang-key="product-nordmann-name">Nordmann Fenyő</h3>
+                        <p class="product-description" data-lang-key="product-nordmann-desc">Nem hullik a tűlevele, hosszú életű</p>
+                        <div class="product-sizes">
+                            <span class="size" data-size="120-150">120-150 cm</span>
+                            <span class="size" data-size="150-180">150-180 cm</span>
+                            <span class="size" data-size="180-210">180-210 cm</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-from" data-lang-key="price-from">Ártól:</span>
+                            <span class="price">25 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lucfenyő -->
+                <div class="product-card" data-category="spruce">
+                    <div class="product-image">
+                        <img src="../images/res_e64a670a48c2bd6463a4b4fa1b6cd211.webp" alt="Lucfenyő" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="btn btn-small product-details-btn" data-lang-key="details-btn">Részletek</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name" data-lang-key="product-spruce-name">Lucfenyő</h3>
+                        <p class="product-description" data-lang-key="product-spruce-desc">Hagyományos, illatos karácsonyfa</p>
+                        <div class="product-sizes">
+                            <span class="size" data-size="120-150">120-150 cm</span>
+                            <span class="size" data-size="150-180">150-180 cm</span>
+                            <span class="size" data-size="180-210">180-210 cm</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-from" data-lang-key="price-from">Ártól:</span>
+                            <span class="price">18 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ezüstfenyő -->
+                <div class="product-card" data-category="silver">
+                    <div class="product-image">
+                        <img src="../images/res_e64a670a48c2bd6463a4b4fa1b6cd211.webp" alt="Ezüstfenyő" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="btn btn-small product-details-btn" data-lang-key="details-btn">Részletek</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name" data-lang-key="product-silver-name">Ezüstfenyő</h3>
+                        <p class="product-description" data-lang-key="product-silver-desc">Kékes-ezüstös színű, elegáns</p>
+                        <div class="product-sizes">
+                            <span class="size" data-size="120-150">120-150 cm</span>
+                            <span class="size" data-size="150-180">150-180 cm</span>
+                            <span class="size" data-size="180-210">180-210 cm</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-from" data-lang-key="price-from">Ártól:</span>
+                            <span class="price">22 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nemes fenyő -->
+                <div class="product-card" data-category="noble">
+                    <div class="product-image">
+                        <img src="../images/res_e64a670a48c2bd6463a4b4fa1b6cd211.webp" alt="Nemes fenyő" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="btn btn-small product-details-btn" data-lang-key="details-btn">Részletek</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name" data-lang-key="product-noble-name">Nemes Fenyő</h3>
+                        <p class="product-description" data-lang-key="product-noble-desc">Prémium kategória, hosszú tűk</p>
+                        <div class="product-sizes">
+                            <span class="size" data-size="150-180">150-180 cm</span>
+                            <span class="size" data-size="180-210">180-210 cm</span>
+                            <span class="size" data-size="210-240">210-240 cm</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-from" data-lang-key="price-from">Ártól:</span>
+                            <span class="price">35 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fraser fenyő -->
+                <div class="product-card" data-category="fraser">
+                    <div class="product-image">
+                        <img src="../images/res_e64a670a48c2bd6463a4b4fa1b6cd211.webp" alt="Fraser fenyő" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="btn btn-small product-details-btn" data-lang-key="details-btn">Részletek</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name" data-lang-key="product-fraser-name">Fraser Fenyő</h3>
+                        <p class="product-description" data-lang-key="product-fraser-desc">Kiváló tartósság, természetes illat</p>
+                        <div class="product-sizes">
+                            <span class="size" data-size="120-150">120-150 cm</span>
+                            <span class="size" data-size="150-180">150-180 cm</span>
+                            <span class="size" data-size="180-210">180-210 cm</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-from" data-lang-key="price-from">Ártól:</span>
+                            <span class="price">28 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Douglas fenyő -->
+                <div class="product-card" data-category="douglas">
+                    <div class="product-image">
+                        <img src="../images/res_e64a670a48c2bd6463a4b4fa1b6cd211.webp" alt="Douglas fenyő" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="btn btn-small product-details-btn" data-lang-key="details-btn">Részletek</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name" data-lang-key="product-douglas-name">Douglas Fenyő</h3>
+                        <p class="product-description" data-lang-key="product-douglas-desc">Erős ágak, egyedi forma</p>
+                        <div class="product-sizes">
+                            <span class="size" data-size="150-180">150-180 cm</span>
+                            <span class="size" data-size="180-210">180-210 cm</span>
+                            <span class="size" data-size="210-240">210-240 cm</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-from" data-lang-key="price-from">Ártól:</span>
+                            <span class="price">30 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kék lucfenyő -->
+                <div class="product-card" data-category="spruce">
+                    <div class="product-image">
+                        <img src="../images/res_e64a670a48c2bd6463a4b4fa1b6cd211.webp" alt="Kék lucfenyő" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="btn btn-small product-details-btn" data-lang-key="details-btn">Részletek</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name" data-lang-key="product-blue-spruce-name">Kék Lucfenyő</h3>
+                        <p class="product-description" data-lang-key="product-blue-spruce-desc">Kékes árnyalat, szimmetrikus</p>
+                        <div class="product-sizes">
+                            <span class="size" data-size="120-150">120-150 cm</span>
+                            <span class="size" data-size="150-180">150-180 cm</span>
+                            <span class="size" data-size="180-210">180-210 cm</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-from" data-lang-key="price-from">Ártól:</span>
+                            <span class="price">24 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Koreai fenyő -->
+                <div class="product-card" data-category="noble">
+                    <div class="product-image">
+                        <img src="../images/res_e64a670a48c2bd6463a4b4fa1b6cd211.webp" alt="Koreai fenyő" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="btn btn-small product-details-btn" data-lang-key="details-btn">Részletek</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name" data-lang-key="product-korean-name">Koreai Fenyő</h3>
+                        <p class="product-description" data-lang-key="product-korean-desc">Kompakt növekedés, sűrű ágak</p>
+                        <div class="product-sizes">
+                            <span class="size" data-size="100-120">100-120 cm</span>
+                            <span class="size" data-size="120-150">120-150 cm</span>
+                            <span class="size" data-size="150-180">150-180 cm</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-from" data-lang-key="price-from">Ártól:</span>
+                            <span class="price">32 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mini karácsonyfák -->
+                <div class="product-card" data-category="spruce">
+                    <div class="product-image">
+                        <img src="../images/res_e64a670a48c2bd6463a4b4fa1b6cd211.webp" alt="Mini karácsonyfák" loading="lazy">
+                        <div class="product-overlay">
+                            <button class="btn btn-small product-details-btn" data-lang-key="details-btn">Részletek</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name" data-lang-key="product-mini-name">Mini Karácsonyfák</h3>
+                        <p class="product-description" data-lang-key="product-mini-desc">Asztali vagy kisebb helyekre</p>
+                        <div class="product-sizes">
+                            <span class="size" data-size="30-50">30-50 cm</span>
+                            <span class="size" data-size="50-80">50-80 cm</span>
+                            <span class="size" data-size="80-100">80-100 cm</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-from" data-lang-key="price-from">Ártól:</span>
+                            <span class="price">12 €</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videó szekció -->
+    <section id="video" class="video-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-lang-key="video-title">Így válassza ki a tökéletes karácsonyfát</h2>
+                <p class="section-subtitle" data-lang-key="video-subtitle">Szakértő tippek a legjobb karácsonyfa kiválasztásához</p>
+            </div>
+            
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <video 
+                        id="main-video"
+                        controls
+                        preload="metadata"
+                        poster="../images/video-thumbnail.jpg"
+                        title="Karácsonyfa kiválasztási tippek">
+                        <source src="../videos/363196bd-878b-4d6e-83bd-8d87cfe771bd.mp4" type="video/mp4">
+                        <p>A böngésző nem támogatja a videó lejátszást.</p>
+                    </video>
+                </div>
+                
+                <div class="video-info">
+                    <h3 data-lang-key="video-learning-title">Mit fogunk megtanulni?</h3>
+                    <ul class="video-points">
+                        <li><i class="fas fa-check"></i> <span data-lang-key="video-point-1">Hogyan válasszunk megfelelő méretet</span></li>
+                        <li><i class="fas fa-check"></i> <span data-lang-key="video-point-2">Mire figyeljünk a tűlevél minőségénél</span></li>
+                        <li><i class="fas fa-check"></i> <span data-lang-key="video-point-3">Hogyan tartsuk frissen a fát</span></li>
+                        <li><i class="fas fa-check"></i> <span data-lang-key="video-point-4">Biztonsági tudnivalók</span></li>
+                        <li><i class="fas fa-check"></i> <span data-lang-key="video-point-5">Díszítési ötletek</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Akciók szekció -->
+    <section id="promotions" class="promotions">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-lang-key="promotions-title">Aktuális Akciók</h2>
+                <p class="section-subtitle" data-lang-key="promotions-subtitle">Ne hagyja ki fantasztikus ajánlatainkat!</p>
+            </div>
+            
+            <div class="promotions-grid">
+                <div class="promotion-card featured">
+                    <div class="promotion-badge" data-lang-key="promo-top-badge">TOPAKCIÓ</div>
+                    <div class="promotion-content">
+                        <h3 data-lang-key="promo-early-title">Korai madár akció</h3>
+                        <p data-lang-key="promo-early-period">November 15-ig rendelt karácsonyfákra</p>
+                        <div class="discount">-20%</div>
+                        <p class="promotion-desc" data-lang-key="promo-early-desc">Rendelje meg karácsonyfáját időben és spóroljon!</p>
+                    </div>
+                </div>
+                
+                <div class="promotion-card">
+                    <div class="promotion-content">
+                        <h3 data-lang-key="promo-family-title">Családi csomag</h3>
+                        <p data-lang-key="promo-family-condition">2 fa vásárlása esetén</p>
+                        <div class="discount">-15%</div>
+                        <p class="promotion-desc" data-lang-key="promo-family-desc">Tökéletes nagyobb családoknak vagy ajándékozásra</p>
+                    </div>
+                </div>
+                
+                <div class="promotion-card">
+                    <div class="promotion-content">
+                        <h3 data-lang-key="promo-shipping-title">Ingyenes szállítás</h3>
+                        <p data-lang-key="promo-shipping-condition">70 € feletti vásárlás esetén</p>
+                        <div class="discount">0 €</div>
+                        <p class="promotion-desc" data-lang-key="promo-shipping-desc">Házhoz szállítjuk karácsonyfáját Pozsonyban</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Érdekességek szekció -->
+    <section id="facts" class="facts">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-lang-key="facts-title">Karácsonyi Érdekességek</h2>
+                <p class="section-subtitle" data-lang-key="facts-subtitle">Tudta-e, hogy...?</p>
+            </div>
+            
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon">🎄</div>
+                    <h3 data-lang-key="fact-1-title">A karácsonyfa eredete</h3>
+                    <p data-lang-key="fact-1-desc">Az első karácsonyfát Strasbourgban állították fel 1605-ben. A hagyomány Németországból terjedt el világszerte.</p>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">⭐</div>
+                    <h3 data-lang-key="fact-2-title">A legmagasabb karácsonyfa</h3>
+                    <p data-lang-key="fact-2-desc">A világ legmagasabb természetes karácsonyfája 67 méter magas volt, és Washingtonban állították fel.</p>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">🕯️</div>
+                    <h3 data-lang-key="fact-3-title">Az első világítás</h3>
+                    <p data-lang-key="fact-3-desc">Eredetileg gyertyákkal világították meg a karácsonyfákat. Az első elektromos fények 1882-ben jelentek meg.</p>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">🎅</div>
+                    <h3 data-lang-key="fact-4-title">Magyarországi hagyomány</h3>
+                    <p data-lang-key="fact-4-desc">Magyarországon a 19. század második felében terjedt el a karácsonyfa díszítésének szokása.</p>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">🌲</div>
+                    <h3 data-lang-key="fact-5-title">Fenntarthatóság</h3>
+                    <p data-lang-key="fact-5-desc">A karácsonyfák termesztése során minden kivágott fára 2-3 új csemetét ültetnek a termelők.</p>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">❄️</div>
+                    <h3 data-lang-key="fact-6-title">Frissességi tippek</h3>
+                    <p data-lang-key="fact-6-desc">A karácsonyfa tovább marad friss, ha vágás után azonnal vízbe tesszük és hűvös helyen tároljuk.</p>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">🌍</div>
+                    <h3>Világrekordok</h3>
+                    <p>A legtöbb karácsonyfadíszt egy fára 2015-ben helyezték el: 194,672 darab lámpát használtak fel Belgiumban.</p>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">🎁</div>
+                    <h3>Szlovákiai hagyomány</h3>
+                    <p>Szlovákiában a karácsonyfát december 24-én díszítik fel, és a Kis Jézus hozza az ajándékokat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eladási pontok szekció -->
+    <section id="locations" class="locations">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-lang-key="locations-title">Eladási Pontjaink</h2>
+                <p class="section-subtitle" data-lang-key="locations-subtitle">Találja meg a legközelebbi árusítási helyet Szlovákiában</p>
+            </div>
+            
+            <div class="locations-container">
+                <div class="locations-list">
+                    <div class="location-card">
+                        <div class="location-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="location-info">
+                            <h3 data-lang-key="location-1-name">Alistál (Dolný Štál)</h3>
+                            <p><i class="fas fa-map-pin"></i> <span data-lang-key="location-1-address">Hlavná ulica 12</span></p>
+                            <p><i class="fas fa-clock"></i> <span data-lang-key="location-1-hours">Hétfő-Vasárnap: 8:00-20:00</span></p>
+                            <p><i class="fas fa-phone"></i> +421 31 123 4567</p>
+                        </div>
+                    </div>
+                    
+                    <div class="location-card">
+                        <div class="location-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="location-info">
+                            <h3 data-lang-key="location-2-name">Nagymegyer (Veľký Meder)</h3>
+                            <p><i class="fas fa-map-pin"></i> <span data-lang-key="location-2-address">Thermal út 8</span></p>
+                            <p><i class="fas fa-clock"></i> <span data-lang-key="location-2-hours">Hétfő-Vasárnap: 8:00-19:00</span></p>
+                            <p><i class="fas fa-phone"></i> +421 31 234 5678</p>
+                        </div>
+                    </div>
+                    
+                    <div class="location-card">
+                        <div class="location-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="location-info">
+                            <h3 data-lang-key="location-3-name">Oroszvár (Rusovce)</h3>
+                            <p><i class="fas fa-map-pin"></i> <span data-lang-key="location-3-address">Školská ulica 5</span></p>
+                            <p><i class="fas fa-clock"></i> <span data-lang-key="location-3-hours">Hétfő-Vasárnap: 9:00-18:00</span></p>
+                            <p><i class="fas fa-phone"></i> +421 2 345 6789</p>
+                        </div>
+                    </div>
+                    
+                    <div class="location-card">
+                        <div class="location-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="location-info">
+                            <h3 data-lang-key="location-4-name">Komárom (Komárno)</h3>
+                            <p><i class="fas fa-map-pin"></i> <span data-lang-key="location-4-address">Európa námestie 15</span></p>
+                            <p><i class="fas fa-clock"></i> <span data-lang-key="location-4-hours">Hétfő-Vasárnap: 8:30-19:30</span></p>
+                            <p><i class="fas fa-phone"></i> +421 35 456 7890</p>
+                        </div>
+                    </div>
+                    
+                    <div class="location-card">
+                        <div class="location-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="location-info">
+                            <h3 data-lang-key="location-5-name">Dunaszerdahely (Dunajská Streda)</h3>
+                            <p><i class="fas fa-map-pin"></i> <span data-lang-key="location-5-address">Hlavná ulica 22</span></p>
+                            <p><i class="fas fa-clock"></i> <span data-lang-key="location-5-hours">Hétfő-Vasárnap: 8:00-20:00</span></p>
+                            <p><i class="fas fa-phone"></i> +421 31 567 8901</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <div id="map" class="interactive-map">
+                        <img src="../images/slovakia-map-map-of-slovakia-in-grey-color-png.webp" alt="Szlovákia térkép" class="map-image" loading="lazy">
+                        <div class="map-pin" data-city="halic" style="top: 79.0348%; left: 21.6641%;">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span class="pin-label" data-lang-key="location-1-pin">Alistál</span>
+                        </div>
+                        <div class="map-pin" data-city="velky-meder" style="top: 78.5497%; left: 25.475%;">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span class="pin-label" data-lang-key="location-2-pin">Nagymegyer</span>
+                        </div>
+                        <div class="map-pin" data-city="rusovce" style="top: 74.1837%; left: 12.9752%;">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span class="pin-label" data-lang-key="location-3-pin">Oroszvár</span>
+                        </div>
+                        <div class="map-pin" data-city="komarno" style="top: 74.4262%; left: 28.8287%;">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span class="pin-label" data-lang-key="location-4-pin">Komárom</span>
+                        </div>
+                        <div class="map-pin" data-city="dunajska-streda" style="top: 77.3369%; left: 17.2434%;">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span class="pin-label" data-lang-key="location-5-pin">Dunaszerdahely</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kapcsolat szekció -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-lang-key="contact-title">Kapcsolat</h2>
+                <p class="section-subtitle" data-lang-key="contact-subtitle">Vegye fel velünk a kapcsolatot bármilyen kérdéssel</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3 data-lang-key="contact-phone">Telefon</h3>
+                            <p>+421 2 123 4567</p>
+                            <p data-lang-key="contact-hours">Hétfő-Vasárnap: 8:00-20:00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3 data-lang-key="contact-email">E-mail</h3>
+                            <p>info@karacsonyfak.sk</p>
+                            <p>rendeles@karacsonyfak.sk</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3 data-lang-key="contact-office">Központi iroda</h3>
+                            <p>811 01 Bratislava,</p>
+                            <p>Hlavná ulica 25</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <h3 data-lang-key="contact-follow">Kövessen minket:</h3>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form" id="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" data-lang-key="form-name" placeholder="Teljes név" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" data-lang-key="form-email" placeholder="E-mail cím" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="tel" id="phone" name="phone" data-lang-key="form-phone" placeholder="Telefon">
+                    </div>
+                    
+                    <div class="form-group">
+                        <select id="subject" name="subject" required>
+                            <option value="" data-lang-key="form-subject-select">Válasszon témát</option>
+                            <option value="general" data-lang-key="form-subject-general">Általános kérdés</option>
+                            <option value="order" data-lang-key="form-subject-order">Rendelés</option>
+                            <option value="complaint" data-lang-key="form-subject-complaint">Reklamáció</option>
+                            <option value="partnership" data-lang-key="form-subject-partnership">Partnerség</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <textarea id="message" name="message" data-lang-key="form-message" placeholder="Üzenet" rows="5" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        <span data-lang-key="form-submit">Üzenet küldése</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-lang-key="footer-title">Karácsonyfák Birodalma</h3>
+                    <p data-lang-key="footer-description">Prémium minőségű karácsonyfák a legjobb áron. Tegye szebbé ünnepeit velünk!</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 data-lang-key="footer-quick-links">Gyors linkek</h4>
+                    <ul>
+                        <li><a href="#catalog" data-lang-key="nav-catalog">Katalógus</a></li>
+                        <li><a href="#promotions" data-lang-key="nav-promotions">Akciók</a></li>
+                        <li><a href="#locations" data-lang-key="nav-locations">Eladási pontok</a></li>
+                        <li><a href="#contact" data-lang-key="nav-contact">Kapcsolat</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 data-lang-key="footer-information">Információk</h4>
+                    <ul>
+                        <li><a href="#" data-lang-key="footer-terms">ÁSZF</a></li>
+                        <li><a href="#" data-lang-key="footer-privacy">Adatvédelem</a></li>
+                        <li><a href="#" data-lang-key="footer-shipping">Szállítási információk</a></li>
+                        <li><a href="#" data-lang-key="footer-refund">Visszatérítés</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 data-lang-key="footer-contact">Elérhetőség</h4>
+                    <p><i class="fas fa-phone"></i> +421 2 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> info@karacsonyfak.sk</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 811 01 Bratislava, Hlavná ulica 25</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-lang-key="footer-copyright">&copy; 2024 Karácsonyfák Birodalma. Minden jog fenntartva.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vissza a tetejére gomb -->
+    <button id="back-to-top" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Termék részletek modál -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalImage" src="" alt="">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalDescription"></p>
+                    
+                    <div class="modal-specs">
+                        <h3 data-lang-key="modal-specs">Jellemzők:</h3>
+                        <ul id="modalSpecs">
+                        </ul>
+                    </div>
+
+                    <div class="modal-care">
+                        <h3 data-lang-key="modal-care">Ápolási tanácsok:</h3>
+                        <ul id="modalCare">
+                        </ul>
+                    </div>
+
+                    <div class="modal-sizes">
+                        <h3 data-lang-key="modal-sizes">Elérhető méretek és árak:</h3>
+                        <div id="modalSizes" class="size-options">
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button class="btn btn-primary" id="orderBtn" data-lang-key="modal-order">Megrendelés</button>
+                        <button class="btn btn-secondary" id="contactBtn" data-lang-key="modal-contact">Kapcsolat</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript fájlok -->
+    <script src="../javascript/language.js"></script>
+    <script src="../javascript/main.js"></script>
+    <script src="../javascript/animations.js"></script>
+    <script src="../javascript/countdown.js"></script>
+    <script src="../javascript/snow.js"></script>
+</body>
+</html>
